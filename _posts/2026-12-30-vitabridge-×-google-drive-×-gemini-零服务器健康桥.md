@@ -3,8 +3,6 @@ title: VitaBridge × Google Drive × Gemini 零服务器健康桥
 date: 2026-12-30 22:29:00 +08:00
 ---
 
-# VitaBridge × Google Drive × Gemini 零服务器健康桥
-
 零 VPS、不改 VitaBridge 源码，利用 **VitaBridge 内置 Webhook → Google Apps Script (GAS)** 将手机健康数据自动写入你自己的 Google Drive 三件套，再配合 **Gemini Scheduled Actions（定时操作）** 实现每日定时巡检与随时追问。
 
 ## 生成的 Google Drive 三件套
