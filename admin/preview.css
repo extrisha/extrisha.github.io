@@ -1,0 +1,139 @@
+/* SuJian Editorial preview stylesheet for Sveltia CMS preview pane */
+
+:root {
+  --surface: #FAFAF8;
+  --surface-container: #F2F3F0;
+  --on-surface: #181A1B;
+  --on-surface-muted: #5A6065;
+  --accent: #1D4E5F;
+  --border: #E2E5E1;
+  --font-editorial: 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Kaiti SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #111315;
+    --surface-container: #181B1E;
+    --on-surface: #E4E6E3;
+    --on-surface-muted: #949B9E;
+    --accent: #76B4C8;
+    --border: #252A2E;
+  }
+}
+
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  line-height: 1.88;
+  letter-spacing: 0.015em;
+  line-break: strict;
+  text-autospace: normal;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 1.2em 0 0.6em;
+}
+
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 2em 0 0.7em;
+}
+
+h3, h4 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin: 1.6em 0 0.5em;
+}
+
+p, ul, ol {
+  margin: 0 0 1.3em;
+  font-size: 17px;
+}
+
+li {
+  margin-bottom: 0.4em;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--on-surface-muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--surface-container);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  margin: 1.5em 0;
+  padding: 1rem 1.15rem;
+  background-color: var(--surface-container);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+th, td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--surface-container);
+  font-weight: 700;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}

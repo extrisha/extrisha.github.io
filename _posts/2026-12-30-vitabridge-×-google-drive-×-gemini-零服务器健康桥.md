@@ -10,8 +10,8 @@ date: 2026-12-30 22:29:00 +08:00
 脚本首次运行 `setup()` 后，会在你的 Google Drive 根目录自动创建 `VitaBridge/` 文件夹，包含：
 
 1. **`raw/YYYY-MM-DD.jsonl`**：按天全量原始 Webhook 存档（原样保留 GPS 轨迹与逐点心率采样；单文件超过 8 MB 自动滚动为 `.part2.jsonl`）。
-2. **`VitaBridge Health Ledger`（Google Sheet）**：长期结构化台账，按 `(record_type, hc_id)` 自动去重并支持 `deletions`：\*\*
-    **- `Daily_Summary`：按天汇总（最新日期在最上方），重点聚焦**睡眠节律**与**运动/恢复状态\*\*，同时兼容体重/体脂与设备电量。
+2. **`VitaBridge Health Ledger`（Google Sheet）**：长期结构化台账，按 `(record_type, hc_id)` 自动去重并支持 `deletions`：
+    - `Daily_Summary`：按天汇总（最新日期在最上方），重点聚焦**睡眠节律**与**运动/恢复状态**，同时兼容体重/体脂与设备电量。
     - `Sleep_Sessions`：每次睡眠记录（跨夜归属日规则与 VitaBridge App 一致）。
     - `Workouts`：每次训练明细（含标题、备注、分段数、GPS 点数）。
     - `Events_Log`：即时事件日志（`morning_wakeup`、`scale_weighed`、`test_ping` 等）。
@@ -23,7 +23,7 @@ date: 2026-12-30 22:29:00 +08:00
 ## 第一步：部署 Google Apps Script（约 3 分钟）
 
 1. 打开 [script.google.com](https://script.google.com/)，点击 **「新项目」**，命名为 `VitaBridge Drive Bridge`。
-2. 打开本目录下的单文件打包产物 [`dist/VitaBridgeGasBridge.gs`](/assets/images/VitaBridgeGasBridge.gs)，全选复制并覆盖粘贴到 GAS 编辑器的 `Code.gs` 中，按 `Ctrl+S` 保存。
+2. 打开单文件打包产物 [`VitaBridgeGasBridge.gs`](https://github.com/extrisha/extrisha.github.io/blob/main/assets/files/VitaBridgeGasBridge.gs)（[直接下载](/assets/files/VitaBridgeGasBridge.gs)），全选复制并覆盖粘贴到 GAS 编辑器的 `Code.gs` 中，按 `Ctrl+S` 保存。
     - _如果你使用 `clasp` 命令行工具，也可以直接推送 `src/` 下的 4 个 `.gs` 文件和 `src/appsscript.json`。_
 3. 在编辑器顶部函数下拉框选择 **`setup`**，点击 **「运行」**：
     - 首次运行（或升级新增 Google Calendar 权限后）会弹出 Google 账号授权提示，点「查看权限 → 高级 → 转至 VitaBridge Drive Bridge（不安全）→ 允许」（需要 Drive / Sheets / Docs 以及只读 Calendar 权限）。
@@ -39,10 +39,12 @@ date: 2026-12-30 22:29:00 +08:00
     - 谁可以访问：**任何人（Anyone）**（安全由 64 位随机 `?key=...` 密钥保护）
     - 点击「部署」，复制生成的 Web App URL（形如 `https://script.google.com/macros/s/AKfycb.../exec`）。
 7. 把第 3 步日志里的 `?key=...` 拼到 URL 末尾，得到最终 Webhook 地址：
-   \`\`\`text
-   https://script.google.com/macros/s/AKfycb.../exec?key=你的64位密钥
-   \`\`\`
-   > ⚠️ **安全提示**：此完整 URL 等同于写入凭证，请妥善保管，不要发到公开渠道。另外由于 GAS `ContentService` 限制，即使密钥错误也会返回 HTTP 200（响应体里为 `{"ok":false,"error":"unauthorized"}`），所以首次联调请务必在 `Events_Log` 中核对是否真的写入了 `test_ping`。
+
+    ```text
+    https://script.google.com/macros/s/AKfycb.../exec?key=你的64位密钥
+    ```
+
+    > ⚠️ **安全提示**：此完整 URL 等同于写入凭证，请妥善保管，不要发到公开渠道。另外由于 GAS `ContentService` 限制，即使密钥错误也会返回 HTTP 200（响应体里为 `{"ok":false,"error":"unauthorized"}`），所以首次联调请务必在 `Events_Log` 中核对是否真的写入了 `test_ping`。
 
 ***
 
@@ -113,6 +115,3 @@ node scripts\bundle-for-gas.mjs
 ```
 
 如需在修改聚合规则后重算历史台账，只需在 GAS 编辑器里手动运行一次 **`rebuildAllFromLedger()`** 即可从 `Records_Index` 无损重建全部 `Daily_Summary` 和 `VitaBridge 近14天健康简报`。
-
-````
-````

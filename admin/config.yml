@@ -1,4 +1,4 @@
-# Sveltia CMS 配置（格式兼容 Decap CMS）。改完这个文件也要 push，线上才生效。
+# Sveltia CMS 配置（格式兼容 Decap CMS）。改完这个文件需 push 到 main 线上才生效。
 
 backend:
   name: github
@@ -14,9 +14,18 @@ backend:
 site_url: https://blog.victoirex.com
 display_url: https://blog.victoirex.com
 
-# 图片上传到哪里、页面上以什么路径引用
+# 全局默认媒体目录（Markdown 工具栏插入图片时默认写入此处）
 media_folder: "assets/images"
 public_folder: "/assets/images"
+
+# 独立资产库目录：把非图片的脚本、PDF、附件单独存放在 assets/files，
+# 同时避免暴露 assets/css 与 assets/js 主题文件
+asset_collections:
+  - name: files
+    label: "附件与源码"
+    icon: description
+    media_folder: /assets/files
+    public_folder: /assets/files
 
 locale: zh_Hans
 
@@ -43,3 +52,26 @@ collections:
       - label: "正文"
         name: "body"
         widget: "markdown"
+        # 默认进入原始 Markdown 源码模式，直接粘贴 .md 不会再被富文本转义；
+        # 仍可按需手动切换到富文本模式
+        modes: ["raw", "rich_text"]
+
+  - name: "pages"
+    label: "独立页面"
+    label_singular: "页面"
+    files:
+      - name: "about"
+        label: "关于（Me）"
+        file: "about.md"
+        fields:
+          - label: "标题"
+            name: "title"
+            widget: "string"
+          - label: "固定链接"
+            name: "permalink"
+            widget: "hidden"
+            default: "/about/"
+          - label: "正文"
+            name: "body"
+            widget: "markdown"
+            modes: ["raw", "rich_text"]
