@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- assign date_format = site.minima.date_format | default: "%Y年%m月%d日" -%}
+<article class="article" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="article-header">
+    <h1 class="article-title" itemprop="name headline">{{ page.title | escape }}</h1>
+    <div class="article-meta">
+      <time class="article-meta__date" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {{ page.date | date: date_format }}
+      </time>
+      {%- assign post_author = page.author | default: site.author -%}
+      {%- if post_author -%}
+        <span class="article-meta__sep" aria-hidden="true">·</span>
+        <span class="article-meta__author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <span itemprop="name">{{ post_author | escape }}</span>
+        </span>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <div class="prose" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <nav class="post-pager" aria-label="文章导航">
+    <div class="post-pager__grid">
+      <div class="post-pager__item post-pager__item--prev">
+        {%- if page.previous.url -%}
+          <span class="post-pager__label">上一篇</span>
+          <a class="post-pager__link" href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a>
+        {%- endif -%}
+      </div>
+      <div class="post-pager__item post-pager__item--next">
+        {%- if page.next.url -%}
+          <span class="post-pager__label">下一篇</span>
+          <a class="post-pager__link" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="post-pager__back">
+      <a href="{{ '/' | relative_url }}">返回全部文章</a>
+    </div>
+  </nav>
+</article>

@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<section class="home-archive" aria-labelledby="archive-heading">
+  <header class="archive-header">
+    <h1 id="archive-heading" class="archive-title">文章</h1>
+    {%- assign clean_desc = site.description | default: '' | strip -%}
+    {%- if clean_desc != '' and clean_desc != 'none' -%}
+      <p class="archive-description">{{ clean_desc | escape }}</p>
+    {%- endif -%}
+  </header>
+
+  {%- assign clean_content = content | strip_html | strip -%}
+  {%- if clean_content != '' -%}
+    <div class="prose archive-intro">
+      {{ content }}
+    </div>
+  {%- endif -%}
+
+  {%- if site.posts.size > 0 -%}
+    {%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+    {%- for year_group in posts_by_year -%}
+      <section class="year-group" aria-labelledby="year-{{ year_group.name }}">
+        <h2 id="year-{{ year_group.name }}" class="year-group__heading">{{ year_group.name }}</h2>
+        <ul class="post-list">
+          {%- for post in year_group.items -%}
+            <li class="post-item">
+              <article class="post-item__article">
+                <div class="post-item__row">
+                  <time class="post-item__date" datetime="{{ post.date | date_to_xmlschema }}">
+                    {{ post.date | date: "%m-%d" }}
+                  </time>
+                  <div class="post-item__body">
+                    <h3 class="post-item__title">
+                      <a class="post-item__link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                    </h3>
+                    {%- if site.show_excerpts -%}
+                      {%- assign preview = post.content | strip_html | normalize_whitespace | truncate: 112 -%}
+                      {%- if preview != '' -%}
+                        <p class="post-item__excerpt">{{ preview }}</p>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </div>
+                </div>
+              </article>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endfor -%}
+  {%- else -%}
+    <p class="archive-empty">还没有发布的文章。</p>
+  {%- endif -%}
+</section>

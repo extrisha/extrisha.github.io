@@ -41,3 +41,12 @@ defaults:
       type: pages
     values:
       layout: page
+
+# 不参与 Jekyll 静态站点构建的文档与本地依赖目录
+exclude:
+  - DESIGN.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+

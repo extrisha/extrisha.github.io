@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ site.author | default: site.title | escape }}</p>
+    <div class="site-footer__links">
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
