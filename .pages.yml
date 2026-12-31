@@ -1,0 +1,216 @@
+# Pages CMS 配置文件（与 /admin/ Sveltia CMS 互不冲突，可随时切换）
+# 文档：https://pagescms.org/docs/configuration/
+
+settings:
+  # 保留表单未声明的既有配置/Front Matter 字段，避免保存 _config.yml 时误删插件和默认配置
+  content:
+    merge: true
+  site:
+    url: https://blog.victoirex.com
+  commit:
+    allowCustomMessage: true
+    templates:
+      create: "cms: 新建 {filename}"
+      update: "cms: 更新 {filename}"
+      delete: "cms: 删除 {filename}"
+      rename: "cms: 重命名 {oldFilename} -> {newFilename}"
+
+media:
+  - name: images
+    label: 图片库
+    icon: Image01
+    input: assets/images
+    output: /assets/images
+    categories: [image]
+  - name: files
+    label: 附件与源码
+    icon: File02
+    input: assets/files
+    output: /assets/files
+
+components:
+  markdown_body:
+    label: 正文
+    type: rich-text
+    options:
+      format: markdown
+      media: images
+      preserve:
+        - start: "{{"
+          end: "}}"
+        - start: "{%"
+          end: "%}"
+      html:
+        keep: [details, summary]
+      snippets:
+        - label: 折叠细节块
+          source: |
+            <details>
+            <summary>点击展开详情</summary>
+
+            在这里补充折叠内容。
+
+            </details>
+        - label: 提示框（Note）
+          source: |
+            > [!NOTE]
+            > 在这里输入补充说明。
+        - label: 警示框（Warning）
+          source: |
+            > [!WARNING]
+            > 在这里输入需要注意的风险或坑点。
+        - label: 技术拆解大纲
+          source: |
+            ## 一、结论先行
+
+            用两三句话概括核心发现或方案。
+
+            ## 二、实现 / 排查过程
+
+            1. 第一步：
+            2. 第二步：
+
+            ## 三、总结与后续
+
+            记录遗留问题与下一步计划。
+
+content:
+  - name: writing
+    label: 写作
+    type: group
+    items:
+      - name: posts
+        label: 已发布文章
+        icon: News01
+        type: collection
+        path: _posts
+        filename: "{year}-{month}-{day}-{primary}.md"
+        create:
+          label: 新建文章
+        view:
+          fields: [title, date]
+          primary: title
+          sort: [date, title]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: date
+            label: 发布日期
+            type: date
+            options:
+              time: true
+              format: "yyyy-MM-dd HH:mm:ss"
+          - name: body
+            component: markdown_body
+
+      - name: drafts
+        label: 草稿箱
+        icon: Edit02
+        type: collection
+        path: _drafts
+        filename: "{primary}.md"
+        create:
+          label: 新建草稿
+        view:
+          fields: [title, date]
+          primary: title
+        fields:
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: date
+            label: 日期（可选）
+            type: date
+            default: ""
+            options:
+              time: true
+              format: "yyyy-MM-dd HH:mm:ss"
+          - name: body
+            component: markdown_body
+
+  - name: site_management
+    label: 页面与站点
+    type: group
+    items:
+      - name: about
+        label: 关于（Me）
+        icon: UserCircle
+        type: file
+        path: about.md
+        site:
+          path: /about/
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: 页面标题
+            type: string
+            required: true
+          - name: permalink
+            type: string
+            hidden: true
+            default: /about/
+          - name: body
+            component: markdown_body
+
+      - name: not_found
+        label: 404 页面
+        icon: Alert02
+        type: file
+        path: 404.html
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: 页面标题
+            type: string
+          - name: layout
+            type: string
+            hidden: true
+            default: page
+          - name: permalink
+            type: string
+            hidden: true
+            default: /404.html
+          - name: body
+            component: markdown_body
+
+      - name: site_config
+        label: 站点设置
+        icon: Settings01
+        type: file
+        path: _config.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: 站点标题
+            type: string
+            description: "显示在顶部导航栏左侧和浏览器标签页中。"
+          - name: description
+            label: 站点简介
+            type: text
+            description: "填写具体简介后会显示在首页「文章」标题下方；留空或填 none 则隐藏。"
+          - name: author
+            label: 作者署名
+            type: string
+          - name: show_excerpts
+            label: 首页显示文章摘要
+            type: boolean
+            default: true
+
+      - name: design_spec
+        label: 设计规范（DESIGN.md）
+        icon: PaintBoard
+        type: file
+        path: DESIGN.md
+        operations:
+          create: false
+          delete: false
